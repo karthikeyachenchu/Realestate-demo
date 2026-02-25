@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@layer base {
+  * {
+    @apply border-dark-secondary-300;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-primary-100 text-gray-100;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(at 20% 80%, rgba(233, 69, 96, 0.1) 0px, transparent 50%),
+      radial-gradient(at 80% 20%, rgba(83, 52, 131, 0.1) 0px, transparent 50%),
+      radial-gradient(at 40% 40%, rgba(15, 52, 96, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-dark-primary-500 to-dark-primary-600 text-white px-8 py-4 rounded-xl font-semibold hover:from-dark-primary-600 hover:to-dark-primary-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply bg-gradient-to-r from-dark-accent-400 to-dark-accent-500 text-dark-primary-100 px-8 py-4 rounded-xl font-semibold hover:from-dark-accent-500 hover:to-dark-accent-600 transition-all duration-300 transform hover:scale-105 shadow-lg;
+  }
+
+  .property-card {
+    @apply bg-dark-secondary-100/50 backdrop-blur-xl rounded-2xl shadow-card border border-dark-secondary-300/30 overflow-hidden hover:shadow-card-hover transition-all duration-500 transform hover:-translate-y-2;
+  }
+
+  .glass-effect {
+    @apply bg-dark-secondary-100/20 backdrop-blur-xl border border-dark-secondary-300/30;
+  }
+
+  .glass-card {
+    @apply glass-effect rounded-2xl shadow-inner-glow;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-dark-primary-500 to-dark-accent-400 bg-clip-text text-transparent;
+  }
+
+  .hero-text {
+    @apply text-5xl md:text-7xl font-bold font-display leading-tight;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold font-display text-gradient mb-6;
+  }
+
+  .nav-link {
+    @apply text-gray-300 hover:text-white font-medium transition-all duration-300 relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-dark-primary-400 to-dark-accent-400 transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .input-field {
+    @apply bg-dark-secondary-100/50 border border-dark-secondary-300/30 rounded-xl px-6 py-4 text-gray-100 placeholder-gray-400 focus:outline-none focus:border-dark-primary-400 focus:ring-2 focus:ring-dark-primary-400/20 transition-all duration-300;
+  }
+
+  .shimmer-bg {
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(233, 69, 96, 0.1) 50%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .floating {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .glow-on-hover {
+    @apply transition-all duration-300 hover:shadow-glow;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  .backdrop-blur-xs {
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-secondary-200;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-dark-primary-400 to-dark-primary-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-dark-primary-500 to-dark-primary-700;
+}
+
+/* Selection */
+::selection {
+  @apply bg-dark-primary-500 text-white;
+}
+
+/* Loading animation */
+.loading-dots span {
+  animation: blink 1.4s infinite both;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+
+  20% {
+    opacity: 1;
+  }
+}
